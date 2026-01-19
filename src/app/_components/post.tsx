@@ -9,6 +9,7 @@ export function LatestPost() {
 
   const utils = api.useUtils();
   const [name, setName] = useState("");
+  const [postList]= api.post.getAllPosts.useSuspenseQuery();
   const createPost = api.post.create.useMutation({
     onSuccess: async () => {
       await utils.post.invalidate();
@@ -44,6 +45,14 @@ export function LatestPost() {
         >
           {createPost.isPending ? "Submitting..." : "Submit"}
         </button>
+
+        <ul>
+          {postList.map((post) => (
+            <li key={post.id} className="text-white">
+              {post.name}
+            </li>
+          ))}
+        </ul>
       </form>
     </div>
   );

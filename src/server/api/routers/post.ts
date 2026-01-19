@@ -12,6 +12,10 @@ const posts: Post[] = [
     id: 1,
     name: "Hello World",
   },
+  {
+    id: 2,
+    name: "My second post",
+  }
 ];
 
 export const postRouter = createTRPCRouter({
@@ -33,7 +37,9 @@ export const postRouter = createTRPCRouter({
       posts.push(post);
       return post;
     }),
-
+  getAllPosts: publicProcedure.query(() => {
+    return posts;
+  }),
   getLatest: publicProcedure.query(() => {
     return posts.at(-1) ?? null;
   }),
